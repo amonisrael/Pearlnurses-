@@ -685,7 +685,7 @@ img {
 <div class="section-wrapper">
     <div class="section-header">
         <span class="section-label"> Nursing School Life</span>
-        <a href="#" class="section-more" id="schoolMoreLink">Explore →</a>
+       <a href="schoolguide.html" class="section-more" id="schoolMoreLink">Explore →</a>
     </div>
     <div class="scroll-container" id="schoolScroll">
         <div class="horizontal-grid" id="schoolGrid">
@@ -996,7 +996,7 @@ img {
     document.getElementById('privacyPolicyLink')?.addEventListener('click', (e) => { e.preventDefault(); alert("📜 Privacy Policy: We respect your data. No personal information shared without consent."); });
     
     // More link handlers with friendly info
-    const moreIds = ['schoolMoreLink', 'equipMoreLink'];
+    const moreIds = ['equipMoreLink'];
 moreIds.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', (e) => { e.preventDefault(); alert(`✨ Full section content will be available soon. Stay connected with PearlNurses!`); });
