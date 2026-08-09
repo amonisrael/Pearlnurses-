@@ -3,762 +3,536 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PearlNurses - Articles & Resources | Uganda's Nursing Hub</title>
+    <title>PearlNurses - Nursing School Life | Uganda's Nursing Hub</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #003d7a;
+            --accent: #00a8e8;
+            --bg: #ffffff;
+            --text: #1e2a3e;
+            --gray-light: #f8fafc;
+            --border: #e9edf2;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.03), 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
 
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
-    }
-
-    :root {
-        --primary: #0056b3;
-        --primary-dark: #003d7a;
-        --accent: #00a8e8;
-        --bg: #ffffff;
-        --text: #1e2a3e;
-        --gray-light: #f8fafc;
-        --border: #e9edf2;
-        --shadow-sm: 0 1px 2px rgba(0,0,0,0.03), 0 4px 8px rgba(0,0,0,0.02);
-    }
-
-    body {
-        background-color: var(--bg);
-        color: var(--text);
-        line-height: 1.5;
-    }
-
-    /* HEADER & NAVIGATION */
-    header {
-        background: var(--primary);
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-
-    .header-container {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        padding: 0 20px;
-        max-width: 1400px;
-        margin: 0 auto;
-        height: 64px;
-    }
-
-    .logo {
-        font-size: 1.5rem;
-        font-weight: 800;
-        color: white;
-        text-decoration: none;
-        letter-spacing: -0.3px;
-        background: linear-gradient(135deg, #fff 0%, #d9eaff 100%);
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-    }
-
-    .btn-icon {
-        background: rgba(255,255,255,0.15);
-        border: none;
-        color: white;
-        cursor: pointer;
-        font-size: 1.2rem;
-        padding: 8px 12px;
-        border-radius: 40px;
-        transition: 0.2s;
-    }
-
-    .btn-icon:hover {
-        background: rgba(255,255,255,0.3);
-        transform: scale(0.96);
-    }
-
-    /* SEARCH */
-    #search-container {
-        display: none;
-        background: white;
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    #search-container.active {
-        display: block;
-    }
-
-    #search-input {
-        width: 100%;
-        max-width: 700px;
-        margin: 0 auto;
-        display: block;
-        padding: 14px 20px;
-        border: 1px solid var(--border);
-        border-radius: 60px;
-        outline: none;
-        font-size: 1rem;
-        background: var(--gray-light);
-    }
-
-    #search-input:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(0,168,232,0.2);
-    }
-
-    /* NAV MENU */
-    .nav-links {
-        display: none;
-        list-style: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: white;
-        border-bottom: 3px solid var(--accent);
-        padding: 12px 0;
-        text-align: center;
-        box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
-        z-index: 999;
-    }
-
-    .nav-links.active {
-        display: block;
-    }
-
-    .nav-links li {
-        padding: 12px 20px;
-    }
-
-    .nav-links a {
-        color: var(--primary);
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 1rem;
-        cursor: pointer;
-        display: inline-block;
-    }
-
-    /* MAIN CONTENT */
-    .articles-header {
-        background: linear-gradient(135deg, #f0f4f8 0%, #e6edf4 100%);
-        padding: 32px 20px 24px;
-        text-align: center;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .articles-header h1 {
-        font-size: 2rem;
-        color: var(--primary);
-        margin-bottom: 8px;
-    }
-
-    .articles-header p {
-        color: #4a627a;
-        max-width: 600px;
-        margin: 0 auto;
-        font-size: 0.95rem;
-    }
-
-    /* ========== CONTAINER ========== */
-    .articles-container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px 16px 40px;
-    }
-
-    /* ========== LISTING VIEW - ARTICLE CARD ========== */
-    .article-card {
-        background: white;
-        border-radius: 16px;
-        margin-bottom: 16px;
-        padding: 16px 16px 18px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px var(--border);
-        transition: transform 0.2s, box-shadow 0.2s;
-        cursor: pointer;
-        text-decoration: none;
-        color: inherit;
-        display: block;
-        overflow: hidden;
-    }
-
-    .article-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
-    }
-
-    .card-category {
-        display: inline-block;
-        font-size: 0.65rem;
-        font-weight: 700;
-        color: var(--accent);
-        background: #eef6fc;
-        padding: 3px 12px;
-        border-radius: 30px;
-        margin-bottom: 8px;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-    }
-
-    .card-title {
-        font-size: 1.1rem;
-        font-weight: 700;
-        margin-bottom: 6px;
-        color: var(--text);
-        line-height: 1.3;
-    }
-
-    .card-meta {
-        display: flex;
-        gap: 12px;
-        font-size: 0.75rem;
-        color: #6c7e97;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .card-meta i {
-        margin-right: 4px;
-        color: var(--accent);
-    }
-
-    .card-image {
-        margin: 10px 0 10px;
-        border-radius: 12px;
-        overflow: hidden;
-        width: 100%;
-        height: 180px;
-        background: #eef2f6;
-    }
-
-    .card-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    .card-excerpt {
-        color: #334155;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        margin-top: 4px;
-    }
-
-    /* ========== FULL ARTICLE VIEW ========== */
-    .article-title {
-        font-size: 1.8rem;
-        font-weight: 800;
-        color: var(--primary);
-        line-height: 1.2;
-        margin-bottom: 10px;
-    }
-
-    .article-tags {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin: 10px 0 14px;
-    }
-
-    .article-tags .tag {
-        background: #eef6fc;
-        color: var(--primary);
-        padding: 4px 14px;
-        border-radius: 30px;
-        font-size: 0.75rem;
-        font-weight: 600;
-    }
-
-    .article-meta {
-        color: #6c7e97;
-        font-size: 0.85rem;
-        margin-bottom: 16px;
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-    }
-
-    .article-meta i {
-        margin-right: 4px;
-        color: var(--accent);
-    }
-
-    .featured-image {
-        width: 100%;
-        height: 300px;
-        object-fit: cover;
-        border-radius: 16px;
-        margin: 12px 0 20px;
-        background: #eef2f6;
-    }
-
-    .article-body {
-        font-size: 1rem;
-        line-height: 1.8;
-        color: #1e2a3e;
-    }
-
-    .article-body p {
-        margin-bottom: 16px;
-    }
-
-    .article-body h2 {
-        margin-top: 28px;
-        margin-bottom: 10px;
-        color: var(--primary);
-        font-size: 1.3rem;
-    }
-
-    .back-button {
-        display: inline-block;
-        margin-top: 28px;
-        color: var(--primary);
-        text-decoration: none;
-        font-weight: 600;
-        padding: 10px 24px;
-        border: 2px solid var(--primary);
-        border-radius: 40px;
-        transition: all 0.2s;
-        font-size: 0.9rem;
-    }
-
-    .back-button:hover {
-        background: var(--primary);
-        color: white;
-    }
-
-    /* ========== RELATED ARTICLES ========== */
-    .related-section {
-        margin-top: 40px;
-        padding-top: 32px;
-        border-top: 2px solid var(--border);
-    }
-
-    .related-section h2 {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: var(--primary);
-        margin-bottom: 18px;
-    }
-
-    .related-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 16px;
-    }
-
-    .related-card {
-        text-decoration: none;
-        color: inherit;
-        background: white;
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        transition: transform 0.2s;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .related-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    }
-
-    .related-card .card-image {
-        height: 120px;
-        width: 100%;
-        overflow: hidden;
-        background: #eef2f6;
-        margin: 0;
-        border-radius: 0;
-    }
-
-    .related-card .card-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    .related-card .card-info {
-        padding: 12px 14px 14px;
-    }
-
-    .related-card .card-category {
-        font-size: 0.55rem;
-        font-weight: 700;
-        color: var(--accent);
-        text-transform: uppercase;
-        background: #eef6fc;
-        display: inline-block;
-        padding: 2px 10px;
-        border-radius: 20px;
-        margin-bottom: 4px;
-    }
-
-    .related-card .card-title {
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--text);
-        line-height: 1.3;
-        margin-bottom: 0;
-    }
-
-    /* ========== LOADING & EMPTY STATES ========== */
-    .loading-spinner {
-        display: inline-block;
-        width: 36px;
-        height: 36px;
-        border: 3px solid var(--border);
-        border-top-color: var(--primary);
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-        to { transform: rotate(360deg); }
-    }
-
-    .loading-state {
-        text-align: center;
-        padding: 40px 20px;
-    }
-
-    .loading-trigger {
-        text-align: center;
-        padding: 30px 20px;
-        color: var(--primary);
-        font-weight: 500;
-    }
-
-    .end-message {
-        text-align: center;
-        padding: 30px 20px;
-        color: #7c8ba0;
-        border-top: 1px solid var(--border);
-        margin-top: 16px;
-    }
-
-    .empty-state {
-        text-align: center;
-        padding: 60px 20px;
-        background: var(--gray-light);
-        border-radius: 24px;
-        color: #5b6e8c;
-    }
-
-    /* ========== MODALS ========== */
-    .modal {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.5);
-        z-index: 2000;
-        align-items: center;
-        justify-content: center;
-        backdrop-filter: blur(3px);
-    }
-
-    .modal-content {
-        background: white;
-        padding: 32px 28px;
-        width: 90%;
-        max-width: 480px;
-        border-radius: 28px;
-        text-align: center;
-    }
-
-    .modal-content input,
-    .modal-content textarea {
-        width: 100%;
-        padding: 12px 16px;
-        margin-bottom: 16px;
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        outline: none;
-        font-size: 0.95rem;
-    }
-
-    /* ========== FOOTER ========== */
-    footer {
-        background: #0f172a;
-        color: #e2e8f0;
-        padding: 40px 20px 28px;
-        margin-top: 40px;
-        border-top: 1px solid #1e293b;
-    }
-
-    .footer-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 28px;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    .footer-col h4 {
-        color: var(--accent);
-        margin-bottom: 14px;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .footer-col a,
-    .footer-col p {
-        color: #94a3b8;
-        text-decoration: none;
-        display: block;
-        margin: 8px 0;
-        font-size: 0.82rem;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    .footer-col a:hover {
-        color: white;
-    }
-
-    /* ========== BACK TO TOP ========== */
-    #backToTop {
-        display: none;
-        position: fixed;
-        bottom: 24px;
-        right: 24px;
-        z-index: 99;
-        background-color: var(--primary);
-        color: white;
-        border: none;
-        cursor: pointer;
-        width: 44px;
-        height: 44px;
-        border-radius: 60px;
-        box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-        transition: all 0.2s;
-        font-size: 1rem;
-    }
-
-    #backToTop:hover {
-        background-color: var(--accent);
-        transform: translateY(-3px);
-    }
-
-    /* ============================================ */
-    /* ========== MOBILE RESPONSIVE ========== */
-    /* ============================================ */
-    @media (max-width: 640px) {
-        /* Header */
         .header-container {
-            padding: 0 12px;
-            height: 56px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 64px;
         }
 
         .logo {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #fff 0%, #d9eaff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
         }
 
         .btn-icon {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 8px 12px;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(0.96);
+        }
+
+        /* SEARCH */
+        #search-container {
+            display: none;
+            background: white;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #search-container.active {
+            display: block;
+        }
+
+        #search-input {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            display: block;
+            padding: 14px 20px;
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            outline: none;
             font-size: 1rem;
-            padding: 6px 10px;
+            background: var(--gray-light);
         }
 
-        /* Main header */
-        .articles-header {
-            padding: 24px 16px 18px;
+        #search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,168,232,0.2);
         }
 
-        .articles-header h1 {
-            font-size: 1.5rem;
+        /* NAV MENU */
+        .nav-links {
+            display: none;
+            list-style: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-bottom: 3px solid var(--accent);
+            padding: 12px 0;
+            text-align: center;
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+            z-index: 999;
         }
 
-        .articles-header p {
-            font-size: 0.85rem;
+        .nav-links.active {
+            display: block;
         }
 
-        /* Container */
-        .articles-container {
-            padding: 12px 10px 30px;
+        .nav-links li {
+            padding: 12px 20px;
         }
 
-        /* Listing cards */
-        .article-card {
-            padding: 12px 12px 14px;
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* MAIN CONTENT */
+        .school-header {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6edf4 100%);
+            padding: 48px 20px 32px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .school-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
             margin-bottom: 12px;
-            border-radius: 12px;
         }
 
-        .card-title {
-            font-size: 0.95rem;
+        .school-header p {
+            color: #4a627a;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        .card-meta {
-            font-size: 0.65rem;
-            gap: 8px;
-            margin-bottom: 8px;
+        .school-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
         }
 
-        .card-image {
-            height: 140px;
-            margin: 8px 0 8px;
-            border-radius: 10px;
-        }
-
-        .card-excerpt {
-            font-size: 0.82rem;
-            line-height: 1.4;
-        }
-
-        .card-category {
-            font-size: 0.55rem;
-            padding: 2px 10px;
-            margin-bottom: 6px;
-        }
-
-        /* Full article */
+        /* ========== FULL ARTICLE STYLES ========== */
         .article-title {
-            font-size: 1.4rem;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .article-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0 16px;
+        }
+
+        .article-tags .tag {
+            background: #eef6fc;
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
         }
 
         .article-meta {
-            font-size: 0.75rem;
-            gap: 10px;
+            color: #6c7e97;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .article-meta i {
+            margin-right: 4px;
+            color: var(--accent);
         }
 
         .featured-image {
-            height: 200px;
-            border-radius: 12px;
-            margin: 10px 0 16px;
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 16px 0 24px;
         }
 
         .article-body {
-            font-size: 0.92rem;
-            line-height: 1.7;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #1e2a3e;
+        }
+
+        .article-body p {
+            margin-bottom: 18px;
         }
 
         .article-body h2 {
-            font-size: 1.1rem;
-            margin-top: 20px;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--primary);
         }
 
         .back-button {
-            font-size: 0.85rem;
-            padding: 8px 20px;
-            margin-top: 20px;
+            display: inline-block;
+            margin-top: 32px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 24px;
+            border: 2px solid var(--primary);
+            border-radius: 40px;
+            transition: all 0.2s;
         }
 
-        /* Related */
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ========== RELATED ARTICLES ========== */
         .related-section {
-            margin-top: 32px;
-            padding-top: 24px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid var(--border);
         }
 
         .related-section h2 {
-            font-size: 1.1rem;
-            margin-bottom: 14px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
         }
 
         .related-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .related-card .card-image {
-            height: 100px;
-        }
-
-        .related-card .card-info {
-            padding: 8px 10px 10px;
-        }
-
-        .related-card .card-title {
-            font-size: 0.75rem;
-        }
-
-        .related-card .card-category {
-            font-size: 0.5rem;
-            padding: 1px 8px;
-        }
-
-        /* Loading states */
-        .loading-state {
-            padding: 30px 16px;
-        }
-
-        .loading-trigger {
-            padding: 20px 16px;
-            font-size: 0.85rem;
-        }
-
-        .end-message {
-            padding: 20px 16px;
-            font-size: 0.85rem;
-        }
-
-        .empty-state {
-            padding: 40px 16px;
-            font-size: 0.9rem;
-        }
-
-        /* Modal */
-        .modal-content {
-            padding: 24px 20px;
-        }
-
-        /* Footer */
-        footer {
-            padding: 32px 16px 24px;
-            margin-top: 30px;
-        }
-
-        .footer-grid {
-            grid-template-columns: 1fr;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 20px;
         }
 
-        .footer-col h4 {
-            font-size: 0.8rem;
-            margin-bottom: 10px;
+        .related-card {
+            text-decoration: none;
+            color: inherit;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
         }
 
-        .footer-col a,
-        .footer-col p {
-            font-size: 0.78rem;
-            margin: 6px 0;
+        .related-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .related-card .card-image {
+            height: 140px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .related-card .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .related-card .card-info {
+            padding: 14px;
+        }
+
+        .related-card .card-category {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            background: #eef6fc;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        .related-card .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        /* LOADING */
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px 28px;
+            width: 90%;
+            max-width: 480px;
+            border-radius: 28px;
+            text-align: center;
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            outline: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 48px 20px 32px;
+            margin-top: 40px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .footer-col a, .footer-col p {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .footer-col a:hover {
+            color: white;
         }
 
         #backToTop {
-            width: 40px;
-            height: 40px;
-            bottom: 16px;
-            right: 16px;
-            font-size: 0.9rem;
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 99;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
         }
-    }
 
-    /* Extra small phones */
-    @media (max-width: 400px) {
-        .related-grid {
-            grid-template-columns: 1fr;
-            gap: 10px;
+        #backToTop:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
         }
 
-        .article-card {
-            padding: 10px;
+        /* LISTING VIEW */
+        .school-card {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .school-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
+        }
+
+        .card-category {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: #eef6fc;
+            padding: 4px 14px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: #6c7e97;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .card-meta i {
+            margin-right: 5px;
+            color: var(--accent);
         }
 
         .card-image {
-            height: 120px;
+            margin: 16px 0 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            max-height: 320px;
         }
 
-        .featured-image {
-            height: 160px;
+        .card-image img {
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
         }
-    }
-</style>
+
+        .card-excerpt {
+            color: #334155;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--gray-light);
+            border-radius: 32px;
+            color: #5b6e8c;
+        }
+
+        .loading-trigger {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .end-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7c8ba0;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .card-title { font-size: 1.25rem; }
+            .school-header h1 { font-size: 1.8rem; }
+            .school-card { padding: 18px; }
+            .related-grid { grid-template-columns: 1fr; }
+            .featured-image { max-height: 250px; }
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
@@ -780,38 +554,37 @@
         </ul>
     </div>
     <div id="search-container">
-        <input type="text" id="search-input" placeholder="🔍 Search articles..." onkeyup="filterArticles()">
+        <input type="text" id="search-input" placeholder="🔍 Search student guides, tips, and experiences..." onkeyup="filterSchoolContent()">
     </div>
 </header>
 
 <main>
-    <div class="articles-header">
-        <h1><i class="fas fa-book-open" style="margin-right: 12px;"></i> Articles & Resources</h1>
-        <p>In-depth guides, clinical insights, career advice, and professional development for Ugandan nurses</p>
+    <div class="school-header">
+        <h1><i class="fas fa-graduation-cap" style="margin-right: 12px;"></i> Nursing School Life</h1>
+        <p>Student experiences, study tips, campus guides, and community for Ugandan nursing students</p>
     </div>
 
-    <div class="articles-container" id="articlesContainer">
-    <!-- LISTING VIEW -->
-    <div id="listingView">
-        <div id="articlesList"></div>
-        <div id="loadingTrigger" class="loading-trigger" style="display: none;">
-            <div class="loading-spinner"></div>
-            <p style="margin-top: 12px;">Loading more articles...</p>
+    <div class="school-container" id="schoolContainer">
+        <!-- LISTING VIEW -->
+        <div id="listingView">
+            <div id="schoolList"></div>
+            <div id="loadingTrigger" class="loading-trigger" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p style="margin-top: 12px;">Loading more content...</p>
+            </div>
+            <div id="endMessage" class="end-message" style="display: none;">
+                <i class="fas fa-check-circle"></i> You've reached the end — no more content at this time.
+            </div>
         </div>
-        <div id="endMessage" class="end-message" style="display: none;">
-            <i class="fas fa-check-circle"></i> You've reached the end — no more articles at this time.
+        
+        <!-- FULL ARTICLE VIEW -->
+        <div id="articleView" style="display: none;">
+            <div id="articleContainer"></div>
+            <div id="relatedContainer" class="related-section" style="display: none;">
+                <h2><i class="fas fa-graduation-cap"></i> More for Students</h2>
+                <div class="related-grid" id="relatedGrid"></div>
+            </div>
         </div>
-    </div>
-
-    <!-- FULL ARTICLE VIEW -->
-    <div id="articleView" style="display: none;">
-        <div id="articleContainer"></div>
-        <div id="relatedContainer" class="related-section" style="display: none;">
-            <h2><i class="fas fa-book-open"></i> More Articles</h2>
-            <div class="related-grid" id="relatedGrid"></div>
-        </div>
-    </div>
-</div>
     </div>
 </main>
 
@@ -828,7 +601,7 @@
 <div id="contactModal" class="modal" onclick="closeModal('contactModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
         <h2 style="color:var(--primary); margin-bottom: 16px;">📬 Contact Us</h2>
-                <form id="contactForm" action="https://formspree.io/f/mqakppov" method="POST">
+        <form id="contactForm" action="https://formspree.io/f/mqakppov" method="POST">
             <input type="email" name="email" placeholder="Your email address" required>
             <textarea name="message" placeholder="Share your thoughts or inquiries..." rows="4" required></textarea>
             <button type="submit" style="width:100%; padding:12px; background:var(--primary); color:white; border:none; border-radius:40px; font-weight:700; cursor:pointer;">Send Message</button>
@@ -859,368 +632,3 @@
 </footer>
 
 <button id="backToTop" onclick="scrollToTop()" title="Back to top"><i class="fas fa-arrow-up"></i></button>
-
-<script>
-    // ========================
-    // GOOGLE SHEETS CONFIGURATION
-    // ========================
-    const SHEET_ID = '1ZA8Lxxw4aFBebxlrPpJx5FvEyB_VdoG5Ob8D0LYiIr0';
-    let allArticlesItems = [];
-    let displayedCount = 0;
-    const ITEMS_PER_BATCH = 8;
-    let isLoading = false;
-    let hasMore = true;
-
-    function escapeText(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
-    }
-
-    // ---------- FETCH DATA ----------
-    async function fetchSheetData() {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=posts`;
-        try {
-            const response = await fetch(url);
-            const text = await response.text();
-            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
-            if (!jsonMatch) throw new Error('Invalid response');
-            const jsonData = JSON.parse(jsonMatch[1]);
-            if (!jsonData.table || !jsonData.table.rows) return [];
-            return jsonData.table.rows;
-        } catch (err) {
-            console.error('Sheet fetch error:', err);
-            return null;
-        }
-    }
-
-    // ---------- LISTING VIEW ----------
-    function createArticleCard(item) {
-        const wrapper = document.createElement('a');
-        wrapper.className = 'article-card';
-        wrapper.href = `articles.html?id=${item.id}`;
-        wrapper.target = '_self';
-
-        const category = document.createElement('span');
-        category.className = 'card-category';
-        category.textContent = escapeText(item.type) || 'Article';
-
-        const title = document.createElement('h2');
-        title.className = 'card-title';
-        title.textContent = escapeText(item.title) || 'Untitled';
-
-        const meta = document.createElement('div');
-        meta.className = 'card-meta';
-        const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        meta.innerHTML = `<i class="fas fa-calendar-alt"></i> ${date} &nbsp;|&nbsp; <i class="fas fa-tag"></i> ${escapeText(item.type) || 'Article'} &nbsp;|&nbsp; <i class="fas fa-clock"></i> 5 min read`;
-
-        let imageDiv = null;
-        if (item.image && item.image.trim() !== '' && item.image.trim().startsWith('http')) {
-            imageDiv = document.createElement('div');
-            imageDiv.className = 'card-image';
-            const img = document.createElement('img');
-            img.src = item.image;
-            img.alt = escapeText(item.title);
-            img.loading = 'lazy';
-            img.onerror = () => { img.src = 'https://placehold.co/800x400/eef2f6/5b6e8c?text=Image+unavailable'; };
-            imageDiv.appendChild(img);
-        }
-
-        const excerpt = document.createElement('p');
-        excerpt.className = 'card-excerpt';
-        excerpt.textContent = item.excerpt || 'Click to read this insightful article from PearlNurses.';
-
-        wrapper.appendChild(category);
-        wrapper.appendChild(title);
-        wrapper.appendChild(meta);
-        if (imageDiv) wrapper.appendChild(imageDiv);
-        wrapper.appendChild(excerpt);
-
-        return wrapper;
-    }
-
-    function renderListing() {
-        const container = document.getElementById('articlesList');
-        if (!container) return;
-
-        const itemsToShow = allArticlesItems.slice(0, displayedCount);
-        container.innerHTML = '';
-
-        if (itemsToShow.length === 0 && allArticlesItems.length === 0) {
-            container.innerHTML = '<div class="empty-state"><i class="fas fa-book-open"></i> No articles found. Check back later!</div>';
-            document.getElementById('loadingTrigger').style.display = 'none';
-            document.getElementById('endMessage').style.display = 'none';
-            return;
-        }
-
-        itemsToShow.forEach(item => {
-            container.appendChild(createArticleCard(item));
-        });
-
-        if (displayedCount >= allArticlesItems.length && allArticlesItems.length > 0) {
-            document.getElementById('loadingTrigger').style.display = 'none';
-            document.getElementById('endMessage').style.display = 'block';
-            hasMore = false;
-        } else {
-            document.getElementById('loadingTrigger').style.display = 'block';
-            document.getElementById('endMessage').style.display = 'none';
-            hasMore = true;
-        }
-    }
-
-    function loadMoreItems() {
-        if (isLoading || !hasMore) return;
-        isLoading = true;
-        setTimeout(() => {
-            const newCount = Math.min(displayedCount + ITEMS_PER_BATCH, allArticlesItems.length);
-            if (newCount > displayedCount) {
-                displayedCount = newCount;
-                renderListing();
-            }
-            isLoading = false;
-            if (displayedCount >= allArticlesItems.length) {
-                hasMore = false;
-                document.getElementById('loadingTrigger').style.display = 'none';
-                document.getElementById('endMessage').style.display = 'block';
-            } else {
-                document.getElementById('loadingTrigger').style.display = 'block';
-            }
-        }, 300);
-    }
-
-    function initObserver() {
-        const trigger = document.getElementById('loadingTrigger');
-        if (!trigger) return;
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && hasMore) {
-                    loadMoreItems();
-                }
-            });
-        }, { threshold: 0.5 });
-        observer.observe(trigger);
-    }
-
-    // ---------- FULL ARTICLE VIEW ----------
-    function createRelatedCard(item) {
-        const wrapper = document.createElement('a');
-        wrapper.className = 'related-card';
-        wrapper.href = `articles.html?id=${item.id}`;
-        wrapper.target = '_self';
-
-        const imgDiv = document.createElement('div');
-        imgDiv.className = 'card-image';
-        const img = document.createElement('img');
-        let validImg = item.image && item.image.trim() !== '' && item.image.trim().startsWith('http') ? item.image : '';
-        if (!validImg) validImg = 'https://placehold.co/600x400/00a8e8/white?text=📖+Article';
-        img.src = validImg;
-        img.alt = escapeText(item.title);
-        img.loading = 'lazy';
-        img.onerror = () => { img.src = 'https://placehold.co/600x400/eef2f6/5b6e8c?text=Image+Missing'; };
-        imgDiv.appendChild(img);
-
-        const infoDiv = document.createElement('div');
-        infoDiv.className = 'card-info';
-        const catSpan = document.createElement('span');
-        catSpan.className = 'card-category';
-        catSpan.textContent = escapeText(item.type) || 'Article';
-        const titleH3 = document.createElement('h3');
-        titleH3.className = 'card-title';
-        titleH3.textContent = escapeText(item.title) || 'Untitled';
-        infoDiv.appendChild(catSpan);
-        infoDiv.appendChild(titleH3);
-
-        wrapper.appendChild(imgDiv);
-        wrapper.appendChild(infoDiv);
-        return wrapper;
-    }
-
-    async function displayFullArticle() {
-        const params = new URLSearchParams(window.location.search);
-        const id = params.get('id');
-        const container = document.getElementById('articleContainer');
-        const relatedContainer = document.getElementById('relatedContainer');
-        const relatedGrid = document.getElementById('relatedGrid');
-
-        if (!id) {
-            document.getElementById('listingView').style.display = 'block';
-            document.getElementById('articleView').style.display = 'none';
-            return;
-        }
-
-        document.getElementById('listingView').style.display = 'none';
-        document.getElementById('articleView').style.display = 'block';
-        container.innerHTML = '<div class="loading-state"><div class="loading-spinner"></div><p style="margin-top:12px;">Loading article...</p></div>';
-
-        const rows = await fetchSheetData();
-        if (!rows || rows.length === 0) {
-            container.innerHTML = '<p style="padding:40px; text-align:center;">Article not found. <a href="articles.html">Back to all articles →</a></p>';
-            relatedContainer.style.display = 'none';
-            return;
-        }
-
-        let articleData = null;
-        let allArticles = [];
-        for (let row of rows) {
-            if (!row.c || !row.c[0] || !row.c[0].v) continue;
-            if (String(row.c[0].v).toLowerCase() === 'id') continue;
-            const rowData = {
-                id: String(row.c[0]?.v || '').trim(),
-                type: String(row.c[1]?.v || 'Article').trim(),
-                title: String(row.c[2]?.v || 'Untitled').trim(),
-                tags: String(row.c[3]?.v || '').trim(),
-                excerpt: String(row.c[4]?.v || '').trim(),
-                content: String(row.c[5]?.v || '').trim(),
-                image: String(row.c[6]?.v || '').trim(),
-                link: String(row.c[7]?.v || '#').trim()
-            };
-            allArticles.push(rowData);
-            if (String(row.c[0].v).trim() === id) {
-                articleData = rowData;
-            }
-        }
-
-        if (!articleData) {
-            container.innerHTML = '<p style="padding:40px; text-align:center;">Article not found. <a href="articles.html">Back to all articles →</a></p>';
-            relatedContainer.style.display = 'none';
-            return;
-        }
-
-        // Render full article
-        container.innerHTML = '';
-        const titleEl = document.createElement('h1');
-        titleEl.className = 'article-title';
-        titleEl.textContent = articleData.title;
-        container.appendChild(titleEl);
-
-        if (articleData.tags) {
-            const tagsDiv = document.createElement('div');
-            tagsDiv.className = 'article-tags';
-            const tagArray = articleData.tags.split(',').map(t => t.trim());
-            tagArray.forEach(tag => {
-                const span = document.createElement('span');
-                span.className = 'tag';
-                span.textContent = tag;
-                tagsDiv.appendChild(span);
-            });
-            container.appendChild(tagsDiv);
-        }
-
-        const metaDiv = document.createElement('div');
-        metaDiv.className = 'article-meta';
-        const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        metaDiv.innerHTML = `<span><i class="fas fa-calendar-alt"></i> ${date}</span>
-                             <span><i class="fas fa-tag"></i> ${articleData.type}</span>`;
-        container.appendChild(metaDiv);
-
-        if (articleData.image && articleData.image.trim() !== '' && articleData.image.trim().startsWith('http')) {
-            const img = document.createElement('img');
-            img.className = 'featured-image';
-            img.src = articleData.image;
-            img.alt = articleData.title;
-            img.loading = 'lazy';
-            img.onerror = () => { img.style.display = 'none'; };
-            container.appendChild(img);
-        }
-
-        const bodyDiv = document.createElement('div');
-        bodyDiv.className = 'article-body';
-        const contentText = articleData.content || 'No content available.';
-        bodyDiv.innerHTML = contentText.replace(/\n/g, '<br>');
-        container.appendChild(bodyDiv);
-
-        const backBtn = document.createElement('a');
-        backBtn.href = 'articles.html';
-        backBtn.className = 'back-button';
-        backBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Back to all articles';
-        container.appendChild(backBtn);
-
-        // Related
-        const relatedItems = allArticles.filter(item => {
-    const typeLower = (item.type || '').trim().toLowerCase();
-    return typeLower !== 'news' && typeLower !== 'breaking' && item.id !== articleData.id;
-});
-
-        if (relatedItems.length > 0) {
-            relatedContainer.style.display = 'block';
-            relatedGrid.innerHTML = '';
-            relatedItems.forEach(item => {
-                relatedGrid.appendChild(createRelatedCard(item));
-            });
-        } else {
-            relatedContainer.style.display = 'none';
-        }
-    }
-
-    // ---------- LOAD DATA ----------
-    async function loadArticlesData() {
-        const rows = await fetchSheetData();
-        if (!rows || rows.length === 0) {
-            allArticlesItems = [];
-            renderListing();
-            return;
-        }
-
-        const items = [];
-        for (let row of rows) {
-            if (!row.c || !row.c[0] || !row.c[0].v) continue;
-            if (String(row.c[0].v).toLowerCase() === 'id') continue;
-            const type = (row.c[1]?.v || '').trim().toLowerCase();
-// Include everything EXCEPT news and breaking
-if (type && type !== 'news' && type !== 'breaking') {
-    items.push({
-        id: String(row.c[0]?.v || '').trim(),
-        type: String(row.c[1]?.v || 'Article').trim(),
-        title: String(row.c[2]?.v || 'Untitled').trim(),
-        tags: String(row.c[3]?.v || '').trim(),
-        excerpt: String(row.c[4]?.v || '').trim(),
-        content: String(row.c[5]?.v || '').trim(),
-        image: String(row.c[6]?.v || '').trim(),
-        link: String(row.c[7]?.v || '#').trim()
-    });
-}
-        }
-        allArticlesItems = items.reverse();
-        displayedCount = Math.min(ITEMS_PER_BATCH, allArticlesItems.length);
-        hasMore = displayedCount < allArticlesItems.length;
-        renderListing();
-        if (hasMore) initObserver();
-    }
-
-    // ---------- UI HELPERS ----------
-    function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }
-    function toggleSearch() {
-        const sc = document.getElementById('search-container');
-        sc.classList.toggle('active');
-        if (sc.classList.contains('active')) document.getElementById('search-input').focus();
-    }
-    window.openModal = (id) => { document.getElementById(id).style.display = 'flex'; };
-    window.closeModal = (id) => { document.getElementById(id).style.display = 'none'; };
-    window.scrollToTop = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); };
-
-    // Event listeners
-    document.getElementById('menuToggleBtn').addEventListener('click', toggleMenu);
-    document.getElementById('searchToggleBtn').addEventListener('click', toggleSearch);
-    document.getElementById('footerAboutBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('aboutModal'); });
-    document.getElementById('footerContactBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('contactModal'); });
-    document.getElementById('aboutNavBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('aboutModal'); });
-
-    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); });
-    window.addEventListener('scroll', () => {
-        const btn = document.getElementById('backToTop');
-        btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
-    });
-    document.getElementById('currentYear').innerText = new Date().getFullYear();
-
-    // Initialize
-    document.addEventListener('DOMContentLoaded', async () => {
-        await loadArticlesData();
-        await displayFullArticle();
-    });
-</script>
-</body>
-</html>
