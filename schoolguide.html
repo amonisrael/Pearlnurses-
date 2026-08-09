@@ -828,4 +828,399 @@
 <div id="contactModal" class="modal" onclick="closeModal('contactModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
         <h2 style="color:var(--primary); margin-bottom: 16px;">📬 Contact Us</h2>
-        
+                <form id="contactForm" action="https://formspree.io/f/mqakppov" method="POST">
+            <input type="email" name="email" placeholder="Your email address" required>
+            <textarea name="message" placeholder="Share your thoughts or inquiries..." rows="4" required></textarea>
+            <button type="submit" style="width:100%; padding:12px; background:var(--primary); color:white; border:none; border-radius:40px; font-weight:700; cursor:pointer;">Send Message</button>
+        </form>
+        <button onclick="closeModal('contactModal')" style="background:none; border:none; margin-top:16px; color:#5b6e8c; cursor:pointer;">Cancel</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>PearlNurses</h4>
+            <p>Empowering Uganda's healthcare heroes with knowledge & tools.</p>
+            <div style="margin-top: 12px;">
+                <a href="https://x.com/pearlnurses" target="_blank" style="display: inline-block;"><i class="fab fa-x-twitter"></i> Follow on X</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a id="footerAboutBtn">About Us</a>
+            <a id="footerContactBtn">Contact Us</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+            <p style="color:#94a3b8; font-size:0.75rem;">&copy; <span id="currentYear"></span> PearlNurses. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<button id="backToTop" onclick="scrollToTop()" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+    // ========================
+    // GOOGLE SHEETS CONFIGURATION
+    // ========================
+    const SHEET_ID = '1ZA8Lxxw4aFBebxlrPpJx5FvEyB_VdoG5Ob8D0LYiIr0';
+    let allArticlesItems = [];
+    let displayedCount = 0;
+    const ITEMS_PER_BATCH = 8;
+    let isLoading = false;
+    let hasMore = true;
+
+    function escapeText(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // ---------- FETCH DATA ----------
+    async function fetchSheetData() {
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=posts`;
+        try {
+            const response = await fetch(url);
+            const text = await response.text();
+            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
+            if (!jsonMatch) throw new Error('Invalid response');
+            const jsonData = JSON.parse(jsonMatch[1]);
+            if (!jsonData.table || !jsonData.table.rows) return [];
+            return jsonData.table.rows;
+        } catch (err) {
+            console.error('Sheet fetch error:', err);
+            return null;
+        }
+    }
+
+    // ---------- LISTING VIEW ----------
+    function createArticleCard(item) {
+        const wrapper = document.createElement('a');
+        wrapper.className = 'article-card';
+        wrapper.href = `articles.html?id=${item.id}`;
+        wrapper.target = '_self';
+
+        const category = document.createElement('span');
+        category.className = 'card-category';
+        category.textContent = escapeText(item.type) || 'Article';
+
+        const title = document.createElement('h2');
+        title.className = 'card-title';
+        title.textContent = escapeText(item.title) || 'Untitled';
+
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+        const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        meta.innerHTML = `<i class="fas fa-calendar-alt"></i> ${date} &nbsp;|&nbsp; <i class="fas fa-tag"></i> ${escapeText(item.type) || 'Article'} &nbsp;|&nbsp; <i class="fas fa-clock"></i> 5 min read`;
+
+        let imageDiv = null;
+        if (item.image && item.image.trim() !== '' && item.image.trim().startsWith('http')) {
+            imageDiv = document.createElement('div');
+            imageDiv.className = 'card-image';
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = escapeText(item.title);
+            img.loading = 'lazy';
+            img.onerror = () => { img.src = 'https://placehold.co/800x400/eef2f6/5b6e8c?text=Image+unavailable'; };
+            imageDiv.appendChild(img);
+        }
+
+        const excerpt = document.createElement('p');
+        excerpt.className = 'card-excerpt';
+        excerpt.textContent = item.excerpt || 'Click to read this insightful article from PearlNurses.';
+
+        wrapper.appendChild(category);
+        wrapper.appendChild(title);
+        wrapper.appendChild(meta);
+        if (imageDiv) wrapper.appendChild(imageDiv);
+        wrapper.appendChild(excerpt);
+
+        return wrapper;
+    }
+
+    function renderListing() {
+        const container = document.getElementById('articlesList');
+        if (!container) return;
+
+        const itemsToShow = allArticlesItems.slice(0, displayedCount);
+        container.innerHTML = '';
+
+        if (itemsToShow.length === 0 && allArticlesItems.length === 0) {
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-book-open"></i> No articles found. Check back later!</div>';
+            document.getElementById('loadingTrigger').style.display = 'none';
+            document.getElementById('endMessage').style.display = 'none';
+            return;
+        }
+
+        itemsToShow.forEach(item => {
+            container.appendChild(createArticleCard(item));
+        });
+
+        if (displayedCount >= allArticlesItems.length && allArticlesItems.length > 0) {
+            document.getElementById('loadingTrigger').style.display = 'none';
+            document.getElementById('endMessage').style.display = 'block';
+            hasMore = false;
+        } else {
+            document.getElementById('loadingTrigger').style.display = 'block';
+            document.getElementById('endMessage').style.display = 'none';
+            hasMore = true;
+        }
+    }
+
+    function loadMoreItems() {
+        if (isLoading || !hasMore) return;
+        isLoading = true;
+        setTimeout(() => {
+            const newCount = Math.min(displayedCount + ITEMS_PER_BATCH, allArticlesItems.length);
+            if (newCount > displayedCount) {
+                displayedCount = newCount;
+                renderListing();
+            }
+            isLoading = false;
+            if (displayedCount >= allArticlesItems.length) {
+                hasMore = false;
+                document.getElementById('loadingTrigger').style.display = 'none';
+                document.getElementById('endMessage').style.display = 'block';
+            } else {
+                document.getElementById('loadingTrigger').style.display = 'block';
+            }
+        }, 300);
+    }
+
+    function initObserver() {
+        const trigger = document.getElementById('loadingTrigger');
+        if (!trigger) return;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isLoading && hasMore) {
+                    loadMoreItems();
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(trigger);
+    }
+
+    // ---------- FULL ARTICLE VIEW ----------
+    function createRelatedCard(item) {
+        const wrapper = document.createElement('a');
+        wrapper.className = 'related-card';
+        wrapper.href = `articles.html?id=${item.id}`;
+        wrapper.target = '_self';
+
+        const imgDiv = document.createElement('div');
+        imgDiv.className = 'card-image';
+        const img = document.createElement('img');
+        let validImg = item.image && item.image.trim() !== '' && item.image.trim().startsWith('http') ? item.image : '';
+        if (!validImg) validImg = 'https://placehold.co/600x400/00a8e8/white?text=📖+Article';
+        img.src = validImg;
+        img.alt = escapeText(item.title);
+        img.loading = 'lazy';
+        img.onerror = () => { img.src = 'https://placehold.co/600x400/eef2f6/5b6e8c?text=Image+Missing'; };
+        imgDiv.appendChild(img);
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'card-info';
+        const catSpan = document.createElement('span');
+        catSpan.className = 'card-category';
+        catSpan.textContent = escapeText(item.type) || 'Article';
+        const titleH3 = document.createElement('h3');
+        titleH3.className = 'card-title';
+        titleH3.textContent = escapeText(item.title) || 'Untitled';
+        infoDiv.appendChild(catSpan);
+        infoDiv.appendChild(titleH3);
+
+        wrapper.appendChild(imgDiv);
+        wrapper.appendChild(infoDiv);
+        return wrapper;
+    }
+
+    async function displayFullArticle() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const container = document.getElementById('articleContainer');
+        const relatedContainer = document.getElementById('relatedContainer');
+        const relatedGrid = document.getElementById('relatedGrid');
+
+        if (!id) {
+            document.getElementById('listingView').style.display = 'block';
+            document.getElementById('articleView').style.display = 'none';
+            return;
+        }
+
+        document.getElementById('listingView').style.display = 'none';
+        document.getElementById('articleView').style.display = 'block';
+        container.innerHTML = '<div class="loading-state"><div class="loading-spinner"></div><p style="margin-top:12px;">Loading article...</p></div>';
+
+        const rows = await fetchSheetData();
+        if (!rows || rows.length === 0) {
+            container.innerHTML = '<p style="padding:40px; text-align:center;">Article not found. <a href="articles.html">Back to all articles →</a></p>';
+            relatedContainer.style.display = 'none';
+            return;
+        }
+
+        let articleData = null;
+        let allArticles = [];
+        for (let row of rows) {
+            if (!row.c || !row.c[0] || !row.c[0].v) continue;
+            if (String(row.c[0].v).toLowerCase() === 'id') continue;
+            const rowData = {
+                id: String(row.c[0]?.v || '').trim(),
+                type: String(row.c[1]?.v || 'Article').trim(),
+                title: String(row.c[2]?.v || 'Untitled').trim(),
+                tags: String(row.c[3]?.v || '').trim(),
+                excerpt: String(row.c[4]?.v || '').trim(),
+                content: String(row.c[5]?.v || '').trim(),
+                image: String(row.c[6]?.v || '').trim(),
+                link: String(row.c[7]?.v || '#').trim()
+            };
+            allArticles.push(rowData);
+            if (String(row.c[0].v).trim() === id) {
+                articleData = rowData;
+            }
+        }
+
+        if (!articleData) {
+            container.innerHTML = '<p style="padding:40px; text-align:center;">Article not found. <a href="articles.html">Back to all articles →</a></p>';
+            relatedContainer.style.display = 'none';
+            return;
+        }
+
+        // Render full article
+        container.innerHTML = '';
+        const titleEl = document.createElement('h1');
+        titleEl.className = 'article-title';
+        titleEl.textContent = articleData.title;
+        container.appendChild(titleEl);
+
+        if (articleData.tags) {
+            const tagsDiv = document.createElement('div');
+            tagsDiv.className = 'article-tags';
+            const tagArray = articleData.tags.split(',').map(t => t.trim());
+            tagArray.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.textContent = tag;
+                tagsDiv.appendChild(span);
+            });
+            container.appendChild(tagsDiv);
+        }
+
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'article-meta';
+        const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        metaDiv.innerHTML = `<span><i class="fas fa-calendar-alt"></i> ${date}</span>
+                             <span><i class="fas fa-tag"></i> ${articleData.type}</span>`;
+        container.appendChild(metaDiv);
+
+        if (articleData.image && articleData.image.trim() !== '' && articleData.image.trim().startsWith('http')) {
+            const img = document.createElement('img');
+            img.className = 'featured-image';
+            img.src = articleData.image;
+            img.alt = articleData.title;
+            img.loading = 'lazy';
+            img.onerror = () => { img.style.display = 'none'; };
+            container.appendChild(img);
+        }
+
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'article-body';
+        const contentText = articleData.content || 'No content available.';
+        bodyDiv.innerHTML = contentText.replace(/\n/g, '<br>');
+        container.appendChild(bodyDiv);
+
+        const backBtn = document.createElement('a');
+        backBtn.href = 'articles.html';
+        backBtn.className = 'back-button';
+        backBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Back to all articles';
+        container.appendChild(backBtn);
+
+        // Related
+        const relatedItems = allArticles.filter(item => {
+    const typeLower = (item.type || '').trim().toLowerCase();
+    return typeLower !== 'news' && typeLower !== 'breaking' && item.id !== articleData.id;
+});
+
+        if (relatedItems.length > 0) {
+            relatedContainer.style.display = 'block';
+            relatedGrid.innerHTML = '';
+            relatedItems.forEach(item => {
+                relatedGrid.appendChild(createRelatedCard(item));
+            });
+        } else {
+            relatedContainer.style.display = 'none';
+        }
+    }
+
+    // ---------- LOAD DATA ----------
+    async function loadArticlesData() {
+        const rows = await fetchSheetData();
+        if (!rows || rows.length === 0) {
+            allArticlesItems = [];
+            renderListing();
+            return;
+        }
+
+        const items = [];
+        for (let row of rows) {
+            if (!row.c || !row.c[0] || !row.c[0].v) continue;
+            if (String(row.c[0].v).toLowerCase() === 'id') continue;
+            const type = (row.c[1]?.v || '').trim().toLowerCase();
+// Include everything EXCEPT news and breaking
+if (type && type !== 'news' && type !== 'breaking') {
+    items.push({
+        id: String(row.c[0]?.v || '').trim(),
+        type: String(row.c[1]?.v || 'Article').trim(),
+        title: String(row.c[2]?.v || 'Untitled').trim(),
+        tags: String(row.c[3]?.v || '').trim(),
+        excerpt: String(row.c[4]?.v || '').trim(),
+        content: String(row.c[5]?.v || '').trim(),
+        image: String(row.c[6]?.v || '').trim(),
+        link: String(row.c[7]?.v || '#').trim()
+    });
+}
+        }
+        allArticlesItems = items.reverse();
+        displayedCount = Math.min(ITEMS_PER_BATCH, allArticlesItems.length);
+        hasMore = displayedCount < allArticlesItems.length;
+        renderListing();
+        if (hasMore) initObserver();
+    }
+
+    // ---------- UI HELPERS ----------
+    function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }
+    function toggleSearch() {
+        const sc = document.getElementById('search-container');
+        sc.classList.toggle('active');
+        if (sc.classList.contains('active')) document.getElementById('search-input').focus();
+    }
+    window.openModal = (id) => { document.getElementById(id).style.display = 'flex'; };
+    window.closeModal = (id) => { document.getElementById(id).style.display = 'none'; };
+    window.scrollToTop = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+    // Event listeners
+    document.getElementById('menuToggleBtn').addEventListener('click', toggleMenu);
+    document.getElementById('searchToggleBtn').addEventListener('click', toggleSearch);
+    document.getElementById('footerAboutBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('aboutModal'); });
+    document.getElementById('footerContactBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('contactModal'); });
+    document.getElementById('aboutNavBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('aboutModal'); });
+
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); });
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backToTop');
+        btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+    });
+    document.getElementById('currentYear').innerText = new Date().getFullYear();
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+        await loadArticlesData();
+        await displayFullArticle();
+    });
+</script>
+</body>
+</html>
