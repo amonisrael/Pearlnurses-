@@ -128,6 +128,10 @@ function kind(type) {
 }
 const PAGE = { news: 'news.html', career: 'careers.html', school: 'schoolguide.html', article: 'articles.html' };
 
+function thumb(u) {
+  return u.includes('images.pexels.com') && !u.includes('?') ? u + '?auto=compress&cs=tinysrgb&w=600' : u;
+}
+
 function card(p) {
   const a = document.createElement('a');
   a.className = 'card';
