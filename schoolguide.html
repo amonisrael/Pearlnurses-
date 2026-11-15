@@ -1,1017 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PearlNurses - Nursing School Life | Uganda's Nursing Hub</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
-        }
-
-        :root {
-            --primary: #0056b3;
-            --primary-dark: #003d7a;
-            --accent: #00a8e8;
-            --bg: #ffffff;
-            --text: #1e2a3e;
-            --gray-light: #f8fafc;
-            --border: #e9edf2;
-            --shadow-sm: 0 1px 2px rgba(0,0,0,0.03), 0 4px 8px rgba(0,0,0,0.02);
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-        }
-
-        /* HEADER & NAVIGATION */
-        header {
-            background: var(--primary);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .header-container {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            padding: 0 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-            height: 64px;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: white;
-            text-decoration: none;
-            letter-spacing: -0.3px;
-            background: linear-gradient(135deg, #fff 0%, #d9eaff 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .btn-icon {
-            background: rgba(255,255,255,0.15);
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 1.2rem;
-            padding: 8px 12px;
-            border-radius: 40px;
-            transition: 0.2s;
-        }
-
-        .btn-icon:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(0.96);
-        }
-
-        /* SEARCH */
-        #search-container {
-            display: none;
-            background: white;
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        #search-container.active {
-            display: block;
-        }
-
-        #search-input {
-            width: 100%;
-            max-width: 700px;
-            margin: 0 auto;
-            display: block;
-            padding: 14px 20px;
-            border: 1px solid var(--border);
-            border-radius: 60px;
-            outline: none;
-            font-size: 1rem;
-            background: var(--gray-light);
-        }
-
-        #search-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0,168,232,0.2);
-        }
-
-        /* NAV MENU */
-        .nav-links {
-            display: none;
-            list-style: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            width: 100%;
-            background: white;
-            border-bottom: 3px solid var(--accent);
-            padding: 12px 0;
-            text-align: center;
-            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
-            z-index: 999;
-        }
-
-        .nav-links.active {
-            display: block;
-        }
-
-        .nav-links li {
-            padding: 12px 20px;
-        }
-
-        .nav-links a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            display: inline-block;
-        }
-
-        /* MAIN CONTENT */
-        .school-header {
-            background: linear-gradient(135deg, #f0f4f8 0%, #e6edf4 100%);
-            padding: 48px 20px 32px;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .school-header h1 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 12px;
-        }
-
-        .school-header p {
-            color: #4a627a;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .school-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 32px 20px 60px;
-        }
-
-        /* ========== FULL ARTICLE STYLES ========== */
-        .article-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.2;
-            margin-bottom: 12px;
-        }
-
-        .article-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin: 12px 0 16px;
-        }
-
-        .article-tags .tag {
-            background: #eef6fc;
-            color: var(--primary);
-            padding: 4px 14px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .article-meta {
-            color: #6c7e97;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .article-meta i {
-            margin-right: 4px;
-            color: var(--accent);
-        }
-
-        .featured-image {
-            width: 100%;
-            max-height: 400px;
-            object-fit: cover;
-            border-radius: 16px;
-            margin: 16px 0 24px;
-        }
-
-        .article-body {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #1e2a3e;
-        }
-
-        .article-body p {
-            margin-bottom: 18px;
-        }
-
-        .article-body h2 {
-            margin-top: 32px;
-            margin-bottom: 12px;
-            color: var(--primary);
-        }
-
-        .back-button {
-            display: inline-block;
-            margin-top: 32px;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            padding: 10px 24px;
-            border: 2px solid var(--primary);
-            border-radius: 40px;
-            transition: all 0.2s;
-        }
-
-        .back-button:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* ========== RELATED ARTICLES ========== */
-        .related-section {
-            margin-top: 60px;
-            padding-top: 40px;
-            border-top: 2px solid var(--border);
-        }
-
-        .related-section h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 24px;
-        }
-
-        .related-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .related-card {
-            text-decoration: none;
-            color: inherit;
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .related-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        .related-card .card-image {
-            height: 140px;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .related-card .card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .related-card .card-info {
-            padding: 14px;
-        }
-
-        .related-card .card-category {
-            font-size: 0.6rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            background: #eef6fc;
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            margin-bottom: 6px;
-        }
-
-        .related-card .card-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.3;
-        }
-
-        /* LOADING */
-        .loading-spinner {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            border: 3px solid var(--border);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-state {
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        /* MODALS */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(3px);
-        }
-
-        .modal-content {
-            background: white;
-            padding: 32px 28px;
-            width: 90%;
-            max-width: 480px;
-            border-radius: 28px;
-            text-align: center;
-        }
-
-        .modal-content input, .modal-content textarea {
-            width: 100%;
-            padding: 12px 16px;
-            margin-bottom: 16px;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            outline: none;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 48px 20px 32px;
-            margin-top: 40px;
-            border-top: 1px solid #1e293b;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 32px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .footer-col h4 {
-            color: var(--accent);
-            margin-bottom: 16px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-        }
-
-        .footer-col a, .footer-col p {
-            color: #94a3b8;
-            text-decoration: none;
-            display: block;
-            margin: 10px 0;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .footer-col a:hover {
-            color: white;
-        }
-
-        #backToTop {
-            display: none;
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 99;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            cursor: pointer;
-            width: 48px;
-            height: 48px;
-            border-radius: 60px;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-        }
-
-        #backToTop:hover {
-            background-color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        /* LISTING VIEW */
-        .school-card {
-            background: white;
-            border-radius: 24px;
-            margin-bottom: 28px;
-            padding: 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px var(--border);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .school-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
-        }
-
-        .card-category {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--accent);
-            background: #eef6fc;
-            padding: 4px 14px;
-            border-radius: 30px;
-            margin-bottom: 14px;
-            letter-spacing: 0.5px;
-        }
-
-        .card-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--text);
-            line-height: 1.3;
-        }
-
-        .card-meta {
-            display: flex;
-            gap: 16px;
-            font-size: 0.8rem;
-            color: #6c7e97;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .card-meta i {
-            margin-right: 5px;
-            color: var(--accent);
-        }
-
-        .card-image {
-            margin: 16px 0 12px;
-            border-radius: 20px;
-            overflow: hidden;
-            max-height: 320px;
-        }
-
-        .card-image img {
-            width: 100%;
-            height: auto;
-            max-height: 320px;
-            object-fit: cover;
-            border-radius: 20px;
-        }
-
-        .card-excerpt {
-            color: #334155;
-            line-height: 1.6;
-            margin-top: 8px;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 80px 20px;
-            background: var(--gray-light);
-            border-radius: 32px;
-            color: #5b6e8c;
-        }
-
-        .loading-trigger {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        .end-message {
-            text-align: center;
-            padding: 40px 20px;
-            color: #7c8ba0;
-            border-top: 1px solid var(--border);
-            margin-top: 20px;
-        }
-
-        @media (max-width: 640px) {
-            .card-title { font-size: 1.25rem; }
-            .school-header h1 { font-size: 1.8rem; }
-            .school-card { padding: 18px; }
-            .related-grid { grid-template-columns: 1fr; }
-            .featured-image { max-height: 250px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nursing Schools | PearlNurses</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root{--p:#0056b3;--a:#00a8e8;--b:#e9edf2;--t:#1e2a3e}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',Roboto,sans-serif}
+body{color:var(--t);line-height:1.6;background:#fff}
+header{background:var(--p);position:sticky;top:0;z-index:10}
+.hc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 14px;max-width:900px;margin:auto}
+.logo{color:#fff;font-weight:800;font-size:1.3rem;text-decoration:none}
+.btn{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:1.1rem;padding:8px 12px;border-radius:40px;cursor:pointer;justify-self:start}
+.nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#fff;border-bottom:3px solid var(--a);list-style:none;text-align:center;padding:8px 0}
+.nav.on{display:block}
+.nav a{display:block;padding:12px;color:var(--p);font-weight:600;text-decoration:none}
+.hero{background:#f0f4f8;padding:26px 16px;text-align:center;border-bottom:1px solid var(--b)}
+.hero h1{color:var(--p);font-size:1.6rem}
+.hero p{color:#4a627a;max-width:560px;margin:6px auto 12px;font-size:.95rem}
+.share{background:var(--p);color:#fff;border:0;border-radius:40px;padding:10px 22px;font-weight:700;cursor:pointer;font-size:.95rem}
+main{max-width:800px;margin:auto;padding:16px 14px 40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.chip{border:1px solid var(--b);background:#f8fafc;color:var(--t);padding:7px 16px;border-radius:40px;white-space:nowrap;font-weight:600;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--b);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card div{padding:12px 14px}
+.tag{display:inline-block;background:#eef6fc;color:var(--p);border-radius:20px;padding:2px 10px;font-size:.75rem;font-weight:600;margin:0 6px 6px 0}
+.card h2{font-size:1.05rem;line-height:1.35}
+.card p{font-size:.9rem;color:#334155;margin-top:4px}
+.date{font-size:.75rem;color:#6c7e97}
+article h1{color:var(--p);font-size:1.5rem;line-height:1.25;margin-bottom:8px}
+article img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:12px 0}
+article p{margin-bottom:14px}
+.back,.more{display:inline-block;margin-top:16px;color:var(--p);font-weight:600;text-decoration:none;border:2px solid var(--p);border-radius:40px;padding:8px 20px;background:#fff;cursor:pointer;font-size:.95rem}
+.more{display:block;margin:8px auto 0}
+.rel{margin-top:32px;padding-top:20px;border-top:2px solid var(--b)}
+.rel h2{color:var(--p);font-size:1.15rem;margin-bottom:12px}
+.msg{text-align:center;padding:40px 16px;color:#5b6e8c}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center}
+.mc{background:#fff;padding:24px 20px;width:92%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px}
+.mc h2{color:var(--p);margin-bottom:6px}
+.mc p{font-size:.9rem;color:#4a627a;margin-bottom:12px}
+.mc input,.mc textarea{width:100%;padding:11px 14px;margin-bottom:10px;border:1px solid var(--b);border-radius:16px;font-size:.95rem;outline:none}
+.mb{width:100%;padding:12px;background:var(--p);color:#fff;border:0;border-radius:40px;font-weight:700;cursor:pointer}
+.mx{display:block;margin:10px auto 0;background:none;border:0;color:#5b6e8c;cursor:pointer}
+footer{background:#0f172a;color:#94a3b8;padding:24px 16px;text-align:center;font-size:.85rem}
+footer a{color:#94a3b8;margin:0 8px}
+</style>
 </head>
-
 <body>
-
 <header>
-    <div class="header-container">
-        <div class="header-left">
-            <button class="btn-icon" id="menuToggleBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
-        </div>
-        <a href="index.html" class="logo">PearlNurses</a>
-        <div class="header-right">
-            <button class="btn-icon" id="searchToggleBtn" aria-label="Search"><i class="fas fa-search"></i></button>
-        </div>
-        <ul class="nav-links" id="nav-menu">
-            <li><a href="nursing.html">Nursing in Uganda</a></li>
-            <li><a href="schoolguide.html">School Guide</a></li>
-            <li><a href="jobs.html">JOBS</a></li>
-            <li><a href="equip.html">Equipment & Reviews</a></li>
-            <li><a href="tools.html">Calculators</a></li>
-            <li><a id="aboutNavBtn">About Us</a></li>
-        </ul>
-    </div>
-    <div id="search-container">
-        <input type="text" id="search-input" placeholder="🔍 Search student guides, tips, and experiences..." onkeyup="filterSchoolContent()">
-    </div>
+  <div class="hc">
+    <button class="btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <a href="index.html" class="logo">PearlNurses</a>
+    <span></span>
+    <ul class="nav" id="nav">
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="schoolguide.html">Schools</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </div>
 </header>
 
-<main>
-    <div class="school-header">
-        <h1><i class="fas fa-graduation-cap" style="margin-right: 12px;"></i> Nursing School Life</h1>
-        <p>Student experiences, study tips, campus guides, and community for Ugandan nursing students</p>
-    </div>
+<div class="hero">
+  <h1>Nursing schools in Uganda</h1>
+  <p>Students and graduates share what each school is really like: admission, fees, clinical placements, hostel life and advice.</p>
+  <button class="share" id="shareBtn">Share your school's story</button>
+</div>
 
-    <div class="school-container" id="schoolContainer">
-        <!-- LISTING VIEW -->
-        <div id="listingView">
-            <div id="schoolList"></div>
-            <div id="loadingTrigger" class="loading-trigger" style="display: none;">
-                <div class="loading-spinner"></div>
-                <p style="margin-top: 12px;">Loading more content...</p>
-            </div>
-            <div id="endMessage" class="end-message" style="display: none;">
-                <i class="fas fa-check-circle"></i> You've reached the end — no more content at this time.
-            </div>
-        </div>
-        
-        <!-- FULL ARTICLE VIEW -->
-        <div id="articleView" style="display: none;">
-            <div id="articleContainer"></div>
-            <div id="relatedContainer" class="related-section" style="display: none;">
-                <h2><i class="fas fa-graduation-cap"></i> More for Students</h2>
-                <div class="related-grid" id="relatedGrid"></div>
-            </div>
-        </div>
-    </div>
+<main>
+  <div id="listView">
+    <div class="chips" id="chips"></div>
+    <div id="list"><div class="msg">Loading school stories...</div></div>
+    <button class="more" id="moreBtn" style="display:none">Load more</button>
+  </div>
+  <article id="detail" style="display:none"></article>
 </main>
 
-<!-- MODALS -->
-<div id="aboutModal" class="modal" onclick="closeModal('aboutModal')">
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <i class="fas fa-hand-holding-heart" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 10px;"></i>
-        <h2 style="color:var(--primary); margin-bottom: 12px;">About PearlNurses</h2>
-        <p style="margin:16px 0; color:#334155;">PearlNurses is Uganda's digital home for nurses — delivering clinical insights, career opportunities, equipment reviews, and community news. Empowering the backbone of healthcare.</p>
-        <button onclick="closeModal('aboutModal')" style="background:var(--primary); color:white; border:none; padding:10px 28px; border-radius:40px; font-weight:600; cursor:pointer;">Close</button>
-    </div>
-</div>
-
-<div id="contactModal" class="modal" onclick="closeModal('contactModal')">
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <h2 style="color:var(--primary); margin-bottom: 16px;">📬 Contact Us</h2>
-        <form id="contactForm" action="https://formspree.io/f/mqakppov" method="POST">
-            <input type="email" name="email" placeholder="Your email address" required>
-            <textarea name="message" placeholder="Share your thoughts or inquiries..." rows="4" required></textarea>
-            <button type="submit" style="width:100%; padding:12px; background:var(--primary); color:white; border:none; border-radius:40px; font-weight:700; cursor:pointer;">Send Message</button>
-        </form>
-        <button onclick="closeModal('contactModal')" style="background:none; border:none; margin-top:16px; color:#5b6e8c; cursor:pointer;">Cancel</button>
-    </div>
-</div>
+<div id="shareModal" class="modal"><div class="mc">
+  <h2>Share your school's story</h2>
+  <p>Tell us about your nursing school, past or present. We will review it before publishing.</p>
+  <form action="https://formspree.io/f/mqakppov" method="POST">
+    <input type="hidden" name="type" value="School story">
+    <input type="text" name="school" placeholder="School name" required>
+    <input type="text" name="course" placeholder="Course and years (for example, Certificate in Nursing, 2022 to 2025)">
+    <textarea name="story" rows="6" required placeholder="Admission and requirements, fees range, clinical placements, hostel and daily life, what you wish you knew, advice for new students"></textarea>
+    <input type="email" name="email" placeholder="Your email (so we can follow up)" required>
+    <button type="submit" class="mb">Send story</button>
+  </form>
+  <button class="mx" id="shareClose">Cancel</button>
+</div></div>
 
 <footer>
-    <div class="footer-grid">
-        <div class="footer-col">
-            <h4>PearlNurses</h4>
-            <p>Empowering Uganda's healthcare heroes with knowledge & tools.</p>
-            <div style="margin-top: 12px;">
-                <a href="https://x.com/pearlnurses" target="_blank" style="display: inline-block;"><i class="fab fa-x-twitter"></i> Follow on X</a>
-            </div>
-        </div>
-        <div class="footer-col">
-            <h4>Support</h4>
-            <a id="footerAboutBtn">About Us</a>
-            <a id="footerContactBtn">Contact Us</a>
-            <a href="privacy-policy.html">Privacy Policy</a>
-        </div>
-        <div class="footer-col">
-            <p style="color:#94a3b8; font-size:0.75rem;">&copy; <span id="currentYear"></span> PearlNurses. All rights reserved.</p>
-        </div>
-    </div>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top:8px">&copy; <span id="yr"></span> PearlNurses</p>
 </footer>
 
-<button id="backToTop" onclick="scrollToTop()" title="Back to top"><i class="fas fa-arrow-up"></i></button>
-
 <script>
-    // ========================
-    // GOOGLE SHEETS CONFIGURATION
-    // ========================
-    const SHEET_ID = '1ZA8Lxxw4aFBebxlrPpJx5FvEyB_VdoG5Ob8D0LYiIr0';
-    let allSchoolItems = [];
-    let displayedCount = 0;
-    const ITEMS_PER_BATCH = 8;
-    let isLoading = false;
-    let hasMore = true;
+// Sheet "posts": id | type | title | tags | excerpt | content | image | link | date
+// School stories = type School (or Student Life). Put the school name first in tags, then topics.
+// Filter buttons are built from the tags, so a new school appears automatically.
+const SHEET = '1ZA8Lxxw4aFBebxlrPpJx5FvEyB_VdoG5Ob8D0LYiIr0';
+const BATCH = 8;
+let items = [], shown = BATCH, active = 'All';
+const $ = id => document.getElementById(id);
 
-    function escapeText(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
+function cell(r, i) { const c = r.c[i]; return c ? String(c.f || c.v || '').trim() : ''; }
+function isUrl(s) { return /^https?:\/\//i.test(s); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function tagsOf(i) { return i.tags.split(',').map(t => t.trim()).filter(Boolean); }
+
+async function load() {
+  try {
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=posts`);
+    const json = JSON.parse((await res.text()).match(/setResponse\(([\s\S]*?)\);/)[1]);
+    items = json.table.rows
+      .filter(r => r.c && r.c[0] && cell(r, 0).toLowerCase() !== 'id' && ['school', 'student life'].includes(cell(r, 1).toLowerCase()))
+      .map(r => ({ id: cell(r, 0), type: cell(r, 1), title: cell(r, 2), tags: cell(r, 3), excerpt: cell(r, 4), content: cell(r, 5), image: cell(r, 6), date: cell(r, 8) }))
+      .reverse();
+  } catch (e) {
+    $('list').innerHTML = '<div class="msg">Could not load stories. Check your connection and refresh.</div>';
+    return;
+  }
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) showDetail(id); else showList();
+}
+
+function makeCard(i) {
+  const a = el('a', 'card'); a.href = 'schoolguide.html?id=' + encodeURIComponent(i.id);
+  if (isUrl(i.image)) { const im = el('img'); im.src = i.image; im.alt = i.title; im.loading = 'lazy'; im.onerror = () => im.remove(); a.appendChild(im); }
+  const d = el('div');
+  tagsOf(i).forEach(t => d.appendChild(el('span', 'tag', t)));
+  d.appendChild(el('h2', '', i.title || 'Untitled'));
+  if (i.excerpt) d.appendChild(el('p', '', i.excerpt));
+  if (i.date) d.appendChild(el('div', 'date', i.date));
+  a.appendChild(d);
+  return a;
+}
+
+function topTags() {
+  const count = {};
+  items.forEach(i => tagsOf(i).forEach(t => { const k = t.toLowerCase(); count[k] = count[k] || { name: t, n: 0 }; count[k].n++; }));
+  return Object.values(count).sort((a, b) => b.n - a.n).slice(0, 12).map(x => x.name);
+}
+
+function showList() {
+  $('detail').style.display = 'none';
+  $('listView').style.display = 'block';
+  const chips = $('chips'); chips.innerHTML = '';
+  ['All', ...topTags()].forEach(s => {
+    const b = el('button', 'chip' + (s === active ? ' on' : ''), s);
+    b.onclick = () => { active = s; shown = BATCH; showList(); };
+    chips.appendChild(b);
+  });
+  const list = $('list'); list.innerHTML = '';
+  const matches = items.filter(i => active === 'All' || tagsOf(i).some(t => t.toLowerCase() === active.toLowerCase()));
+  if (!matches.length) {
+    list.appendChild(el('div', 'msg', 'No school stories yet. Be the first to share yours.'));
+    $('moreBtn').style.display = 'none';
+    return;
+  }
+  matches.slice(0, shown).forEach(i => list.appendChild(makeCard(i)));
+  $('moreBtn').style.display = shown < matches.length ? 'block' : 'none';
+}
+
+function showDetail(id) {
+  $('listView').style.display = 'none';
+  const box = $('detail'); box.style.display = 'block'; box.innerHTML = '';
+  const item = items.find(i => i.id === id);
+  if (!item) { box.appendChild(el('div', 'msg', 'Story not found.')); }
+  else {
+    document.title = item.title + ' | PearlNurses';
+    box.appendChild(el('h1', '', item.title));
+    tagsOf(item).forEach(t => box.appendChild(el('span', 'tag', t)));
+    if (item.date) box.appendChild(el('div', 'date', item.date));
+    if (isUrl(item.image)) { const im = el('img'); im.src = item.image; im.alt = item.title; im.onerror = () => im.remove(); box.appendChild(im); }
+    // textContent only, so submitted stories can't inject HTML
+    (item.content || 'No content yet.').split(/\n+/).forEach(p => { if (p.trim()) box.appendChild(el('p', '', p.trim())); });
+    const others = items.filter(i => i.id !== id).slice(0, 3);
+    if (others.length) {
+      const rel = el('div', 'rel'); rel.appendChild(el('h2', '', 'More school stories'));
+      others.forEach(o => rel.appendChild(makeCard(o)));
+      box.appendChild(rel);
     }
+  }
+  const back = el('a', 'back', 'Back to all schools'); back.href = 'schoolguide.html'; box.appendChild(back);
+  window.scrollTo(0, 0);
+}
 
-    // ---------- FETCH DATA ----------
-    async function fetchSheetData() {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=posts`;
-        try {
-            const response = await fetch(url);
-            const text = await response.text();
-            const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
-            if (!jsonMatch) throw new Error('Invalid response');
-            const jsonData = JSON.parse(jsonMatch[1]);
-            if (!jsonData.table || !jsonData.table.rows) return [];
-            return jsonData.table.rows;
-        } catch (err) {
-            console.error('Sheet fetch error:', err);
-            return null;
-        }
-    }
-
-    // ---------- LISTING VIEW ----------
-    function createSchoolCard(item) {
-        const wrapper = document.createElement('a');
-        wrapper.className = 'school-card';
-        wrapper.href = `schoolguide.html?id=${item.id}`;
-        wrapper.target = '_self';
-
-        const category = document.createElement('span');
-        category.className = 'card-category';
-        category.textContent = escapeText(item.type) || 'Student Life';
-
-        const title = document.createElement('h2');
-        title.className = 'card-title';
-        title.textContent = escapeText(item.title) || 'Untitled';
-
-        const meta = document.createElement('div');
-        meta.className = 'card-meta';
-        const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        meta.innerHTML = `<i class="fas fa-calendar-alt"></i> ${date} &nbsp;|&nbsp; <i class="fas fa-tag"></i> ${escapeText(item.tags) || 'Student Life'} &nbsp;|&nbsp; <i class="fas fa-clock"></i> 4 min read`;
-
-        let imageDiv = null;
-        if (item.image && item.image.trim() !== '' && item.image.trim().startsWith('http')) {
-            imageDiv = document.createElement('div');
-            imageDiv.className = 'card-image';
-            const img = document.createElement('img');
-            img.src = item.image;
-            img.alt = escapeText(item.title);
-            img.loading = 'eager';
-            img.onerror = () => { img.src = 'https://placehold.co/800x400/eef2f6/5b6e8c?text=Image+unavailable'; };
-            imageDiv.appendChild(img);
-        }
-
-        const excerpt = document.createElement('p');
-        excerpt.className = 'card-excerpt';
-        excerpt.textContent = item.excerpt || 'Click to read this student story from PearlNurses.';
-
-        wrapper.appendChild(category);
-        wrapper.appendChild(title);
-        wrapper.appendChild(meta);
-        if (imageDiv) wrapper.appendChild(imageDiv);
-        wrapper.appendChild(excerpt);
-
-        return wrapper;
-    }
-
-    function renderListing() {
-        const container = document.getElementById('schoolList');
-        if (!container) return;
-
-        const itemsToShow = allSchoolItems.slice(0, displayedCount);
-        container.innerHTML = '';
-
-        if (itemsToShow.length === 0 && allSchoolItems.length === 0) {
-            container.innerHTML = '<div class="empty-state"><i class="fas fa-graduation-cap"></i> No student content found. Check back later!</div>';
-            document.getElementById('loadingTrigger').style.display = 'none';
-            document.getElementById('endMessage').style.display = 'none';
-            return;
-        }
-
-        itemsToShow.forEach(item => {
-            container.appendChild(createSchoolCard(item));
-        });
-
-        if (displayedCount >= allSchoolItems.length && allSchoolItems.length > 0) {
-            document.getElementById('loadingTrigger').style.display = 'none';
-            document.getElementById('endMessage').style.display = 'block';
-            hasMore = false;
-        } else {
-            document.getElementById('loadingTrigger').style.display = 'block';
-            document.getElementById('endMessage').style.display = 'none';
-            hasMore = true;
-        }
-    }
-
-    function loadMoreItems() {
-        if (isLoading || !hasMore) return;
-        isLoading = true;
-        setTimeout(() => {
-            const newCount = Math.min(displayedCount + ITEMS_PER_BATCH, allSchoolItems.length);
-            if (newCount > displayedCount) {
-                displayedCount = newCount;
-                renderListing();
-            }
-            isLoading = false;
-            if (displayedCount >= allSchoolItems.length) {
-                hasMore = false;
-                document.getElementById('loadingTrigger').style.display = 'none';
-                document.getElementById('endMessage').style.display = 'block';
-            } else {
-                document.getElementById('loadingTrigger').style.display = 'block';
-            }
-        }, 300);
-    }
-
-    function initObserver() {
-        const trigger = document.getElementById('loadingTrigger');
-        if (!trigger) return;
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && hasMore) {
-                    loadMoreItems();
-                }
-            });
-        }, { threshold: 0.5 });
-        observer.observe(trigger);
-    }
-
-    // ---------- FULL ARTICLE VIEW ----------
-    function createRelatedCard(item) {
-        const wrapper = document.createElement('a');
-        wrapper.className = 'related-card';
-        wrapper.href = `schoolguide.html?id=${item.id}`;
-        wrapper.target = '_self';
-
-        const imgDiv = document.createElement('div');
-        imgDiv.className = 'card-image';
-        const img = document.createElement('img');
-        let validImg = item.image && item.image.trim() !== '' && item.image.trim().startsWith('http') ? item.image : '';
-        if (!validImg) validImg = 'https://placehold.co/600x400/00a8e8/white?text=🎓+Student+Life';
-        img.src = validImg;
-        img.alt = escapeText(item.title);
-        img.loading = 'eager';
-        img.onerror = () => { img.src = 'https://placehold.co/600x400/eef2f6/5b6e8c?text=Image+Missing'; };
-        imgDiv.appendChild(img);
-
-        const infoDiv = document.createElement('div');
-        infoDiv.className = 'card-info';
-        const catSpan = document.createElement('span');
-        catSpan.className = 'card-category';
-        catSpan.textContent = escapeText(item.type) || 'Student Life';
-        const titleH3 = document.createElement('h3');
-        titleH3.className = 'card-title';
-        titleH3.textContent = escapeText(item.title) || 'Untitled';
-        infoDiv.appendChild(catSpan);
-        infoDiv.appendChild(titleH3);
-
-        wrapper.appendChild(imgDiv);
-        wrapper.appendChild(infoDiv);
-        return wrapper;
-    }
-
-    async function displayFullArticle() {
-        const params = new URLSearchParams(window.location.search);
-        const id = params.get('id');
-        const container = document.getElementById('articleContainer');
-        const relatedContainer = document.getElementById('relatedContainer');
-        const relatedGrid = document.getElementById('relatedGrid');
-
-        if (!id) {
-            document.getElementById('listingView').style.display = 'block';
-            document.getElementById('articleView').style.display = 'none';
-            return;
-        }
-
-        document.getElementById('listingView').style.display = 'none';
-        document.getElementById('articleView').style.display = 'block';
-        container.innerHTML = '<div class="loading-state"><div class="loading-spinner"></div><p style="margin-top:12px;">Loading content...</p></div>';
-
-        const rows = await fetchSheetData();
-        if (!rows || rows.length === 0) {
-            container.innerHTML = '<p style="padding:40px; text-align:center;">Content not found. <a href="schoolguide.html">Back to student life →</a></p>';
-            relatedContainer.style.display = 'none';
-            return;
-        }
-
-        let articleData = null;
-        let allSchool = [];
-        for (let row of rows) {
-            if (!row.c || !row.c[0] || !row.c[0].v) continue;
-            if (String(row.c[0].v).toLowerCase() === 'id') continue;
-            const rowData = {
-                id: String(row.c[0]?.v || '').trim(),
-                type: String(row.c[1]?.v || 'Student Life').trim(),
-                title: String(row.c[2]?.v || 'Untitled').trim(),
-                tags: String(row.c[3]?.v || '').trim(),
-                excerpt: String(row.c[4]?.v || '').trim(),
-                content: String(row.c[5]?.v || '').trim(),
-                image: String(row.c[6]?.v || '').trim(),
-                link: String(row.c[7]?.v || '#').trim()
-            };
-            allSchool.push(rowData);
-            if (String(row.c[0].v).trim() === id) {
-                articleData = rowData;
-            }
-        }
-
-        if (!articleData) {
-            container.innerHTML = '<p style="padding:40px; text-align:center;">Content not found. <a href="schoolguide.html">Back to student life →</a></p>';
-            relatedContainer.style.display = 'none';
-            return;
-        }
-
-        // Render full article
-        container.innerHTML = '';
-        const titleEl = document.createElement('h1');
-        titleEl.className = 'article-title';
-        titleEl.textContent = articleData.title;
-        container.appendChild(titleEl);
-
-        if (articleData.tags) {
-            const tagsDiv = document.createElement('div');
-            tagsDiv.className = 'article-tags';
-            const tagArray = articleData.tags.split(',').map(t => t.trim());
-            tagArray.forEach(tag => {
-                const span = document.createElement('span');
-                span.className = 'tag';
-                span.textContent = tag;
-                tagsDiv.appendChild(span);
-            });
-            container.appendChild(tagsDiv);
-        }
-
-        const metaDiv = document.createElement('div');
-        metaDiv.className = 'article-meta';
-        const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        metaDiv.innerHTML = `<span><i class="fas fa-calendar-alt"></i> ${date}</span>
-                             <span><i class="fas fa-tag"></i> ${articleData.type}</span>
-                             <span><i class="fas fa-clock"></i> 4 min read</span>`;
-        container.appendChild(metaDiv);
-
-        if (articleData.image && articleData.image.trim() !== '' && articleData.image.trim().startsWith('http')) {
-            const img = document.createElement('img');
-            img.className = 'featured-image';
-            img.src = articleData.image;
-            img.alt = articleData.title;
-            img.loading = 'eager';
-            img.onerror = () => { img.style.display = 'none'; };
-            container.appendChild(img);
-        }
-
-        const bodyDiv = document.createElement('div');
-        bodyDiv.className = 'article-body';
-        const contentText = articleData.content || 'No content available.';
-        bodyDiv.innerHTML = contentText.replace(/\n/g, '<br>');
-        container.appendChild(bodyDiv);
-
-        const backBtn = document.createElement('a');
-        backBtn.href = 'schoolguide.html';
-        backBtn.className = 'back-button';
-        backBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Back to student life';
-        container.appendChild(backBtn);
-
-        // Related
-        const relatedItems = allSchool.filter(item => {
-            const typeLower = (item.type || '').trim().toLowerCase();
-            return (typeLower === 'student life' || typeLower === 'school' || typeLower.includes('student')) && item.id !== articleData.id;
-        });
-
-        if (relatedItems.length > 0) {
-            relatedContainer.style.display = 'block';
-            relatedGrid.innerHTML = '';
-            relatedItems.forEach(item => {
-                relatedGrid.appendChild(createRelatedCard(item));
-            });
-        } else {
-            relatedContainer.style.display = 'none';
-        }
-    }
-
-    // ---------- LOAD DATA ----------
-    async function loadSchoolData() {
-        const rows = await fetchSheetData();
-        if (!rows || rows.length === 0) {
-            allSchoolItems = [];
-            renderListing();
-            return;
-        }
-
-        const items = [];
-        for (let row of rows) {
-            if (!row.c || !row.c[0] || !row.c[0].v) continue;
-            if (String(row.c[0].v).toLowerCase() === 'id') continue;
-            const type = (row.c[1]?.v || '').trim().toLowerCase();
-            // Include: student life, school, or anything with "student" in it
-            if (type === 'student life' || type === 'school' || type.includes('student')) {
-                items.push({
-                    id: String(row.c[0]?.v || '').trim(),
-                    type: String(row.c[1]?.v || 'Student Life').trim(),
-                    title: String(row.c[2]?.v || 'Untitled').trim(),
-                    tags: String(row.c[3]?.v || '').trim(),
-                    excerpt: String(row.c[4]?.v || '').trim(),
-                    content: String(row.c[5]?.v || '').trim(),
-                    image: String(row.c[6]?.v || '').trim(),
-                    link: String(row.c[7]?.v || '#').trim()
-                });
-            }
-        }
-        allSchoolItems = items.reverse();
-        displayedCount = Math.min(ITEMS_PER_BATCH, allSchoolItems.length);
-        hasMore = displayedCount < allSchoolItems.length;
-        renderListing();
-        if (hasMore) initObserver();
-    }
-
-// ---------- SEARCH ----------
-    window.filterSchoolContent = function() {
-        const query = document.getElementById('search-input').value.toLowerCase().trim();
-        const allCards = document.querySelectorAll('.school-card');
-        if (!allCards.length) return;
-        allCards.forEach(card => {
-            const titleElem = card.querySelector('.card-title');
-            const titleText = titleElem ? titleElem.innerText.toLowerCase() : '';
-            if (query === '' || titleText.includes(query)) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    };
-
-    // ---------- UI HELPERS ----------
-    function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }
-    function toggleSearch() {
-        const sc = document.getElementById('search-container');
-        sc.classList.toggle('active');
-        if (sc.classList.contains('active')) document.getElementById('search-input').focus();
-        else { document.getElementById('search-input').value = ''; filterSchoolContent(); }
-    }
-    window.openModal = (id) => { document.getElementById(id).style.display = 'flex'; };
-    window.closeModal = (id) => { document.getElementById(id).style.display = 'none'; };
-    window.scrollToTop = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); };
-
-    // Event listeners
-    document.getElementById('menuToggleBtn').addEventListener('click', toggleMenu);
-    document.getElementById('searchToggleBtn').addEventListener('click', toggleSearch);
-    document.getElementById('footerAboutBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('aboutModal'); });
-    document.getElementById('footerContactBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('contactModal'); });
-    document.getElementById('aboutNavBtn')?.addEventListener('click', (e) => { e.preventDefault(); openModal('aboutModal'); });
-
-    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); });
-    window.addEventListener('scroll', () => {
-        const btn = document.getElementById('backToTop');
-        btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
-    });
-    document.getElementById('currentYear').innerText = new Date().getFullYear();
-
-    // Initialize
-    document.addEventListener('DOMContentLoaded', async () => {
-        await loadSchoolData();
-        await displayFullArticle();
-    });
+$('moreBtn').onclick = () => { shown += BATCH; showList(); };
+$('menuBtn').onclick = () => $('nav').classList.toggle('on');
+$('shareBtn').onclick = () => { $('shareModal').style.display = 'flex'; };
+$('shareClose').onclick = () => { $('shareModal').style.display = 'none'; };
+$('shareModal').onclick = e => { if (e.target === $('shareModal')) $('shareModal').style.display = 'none'; };
+$('yr').textContent = new Date().getFullYear();
+load();
 </script>
 </body>
 </html>
