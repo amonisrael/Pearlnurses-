@@ -131,7 +131,7 @@ const PAGE = { news: 'news.html', career: 'careers.html', school: 'schoolguide.h
 function card(p) {
   const a = document.createElement('a');
   a.className = 'card';
-  a.href = p.link && isUrl(p.link) ? p.link : `${PAGE[kind(p.type)]}?id=${encodeURIComponent(p.id)}`;
+  a.href = `${PAGE[kind(p.type)]}?id=${encodeURIComponent(p.id)}`;
   if (isUrl(p.image)) {
     const img = document.createElement('img');
     img.src = p.image; img.alt = p.title; img.loading = 'lazy';
