@@ -138,7 +138,7 @@ function card(p) {
   a.href = `${PAGE[kind(p.type)]}?id=${encodeURIComponent(p.id)}`;
   if (isUrl(p.image)) {
     const img = document.createElement('img');
-    img.src = p.image; img.alt = p.title; img.loading = 'lazy';
+    img.src = img.src = thumb(p.image); img.alt = p.title; img.loading = 'lazy';
     img.onerror = () => img.remove();
     a.appendChild(img);
   }
