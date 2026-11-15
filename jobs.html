@@ -66,8 +66,9 @@ footer a{color:#94a3b8;margin:0 8px}
 </footer>
 
 <script>
-// Sheet "Jobs" (columns by position): A = job title, C = employer, E = apply link.
-// Columns B and D are not shown. The first row is treated as the header.
+// Sheet "jobs" (columns by position): A = job title, B = location, C = hospital/employer,
+// D = deadline (for example 15th March 2027), E = apply link. First row is the header.
+// Jobs whose deadline has passed are hidden automatically.
 const SHEET = '1ZA8Lxxw4aFBebxlrPpJx5FvEyB_VdoG5Ob8D0LYiIr0';
 let jobs = [];
 const $ = id => document.getElementById(id);
@@ -89,15 +90,21 @@ function parseCSV(text) {
   if (f || row.length) { row.push(f); rows.push(row); }
   return rows;
 }
-function isUrl(s) { return /^https?:\/\//i.test(s); }
+function isUrl(s) { return /^(https?:\/\/|mailto:)/i.test(s); }
+function isClosed(s) {
+  const d = new Date(s.replace(/(\d+)(st|nd|rd|th)/i, '$1'));
+  if (isNaN(d)) return false; // unreadable date: keep showing the job
+  d.setHours(23, 59, 59);
+  return d < new Date();
+}
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
 async function load() {
   try {
-    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=Jobs`);
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=jobs`);
     jobs = parseCSV(await res.text()).slice(1)
-      .map(c => ({ title: (c[0] || '').trim(), employer: (c[2] || '').trim(), link: (c[4] || '').trim() }))
-      .filter(j => j.title)
+      .map(c => ({ title: (c[0] || '').trim(), location: (c[1] || '').trim(), employer: (c[2] || '').trim(), deadline: (c[3] || '').trim(), link: (c[4] || '').trim() }))
+      .filter(j => j.title && !isClosed(j.deadline))
       .reverse();
   } catch (e) {
     $('list').innerHTML = '<div class="msg">Could not load vacancies. Check your connection and refresh.</div>';
@@ -115,7 +122,9 @@ function render() {
     const card = el('div', 'job');
     const info = el('div');
     info.appendChild(el('h2', '', j.title));
-    if (j.employer) info.appendChild(el('p', '', j.employer));
+    const where = [j.employer, j.location].filter(Boolean).join(', ');
+    if (where) info.appendChild(el('p', '', where));
+    if (j.deadline) info.appendChild(el('p', '', 'Deadline: ' + j.deadline));
     const acts = el('div', 'acts');
     if (isUrl(j.link)) {
       const a = el('a', 'apply', 'Apply'); a.href = j.link; a.target = '_blank'; a.rel = 'noopener'; acts.appendChild(a);
