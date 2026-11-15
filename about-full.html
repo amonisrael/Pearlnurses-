@@ -1,39 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Story - PearlNurses</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { background-color: #1a1a1a; color: white; font-family: 'Segoe UI', sans-serif; line-height: 1.8; margin: 0; }
-        .container { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
-        h1 { color: #2E8B57; font-size: 2.5rem; }
-        h2 { color: #4682B4; margin-top: 40px; }
-        .back-home { text-decoration: none; color: #2E8B57; font-weight: bold; display: inline-block; margin-bottom: 20px; }
-        .highlight-box { background: #2a2a2a; padding: 25px; border-left: 5px solid #2E8B57; margin: 30px 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our Story | PearlNurses</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root{--p:#0056b3;--a:#00a8e8;--b:#e9edf2;--t:#1e2a3e}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',Roboto,sans-serif}
+body{color:var(--t);line-height:1.75;background:#fff}
+header{background:var(--p);position:sticky;top:0;z-index:10}
+.hc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 14px;max-width:900px;margin:auto}
+.logo{color:#fff;font-weight:800;font-size:1.3rem;text-decoration:none}
+.btn{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:1.1rem;padding:8px 12px;border-radius:40px;cursor:pointer;justify-self:start}
+.nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#fff;border-bottom:3px solid var(--a);list-style:none;text-align:center;padding:8px 0}
+.nav.on{display:block}
+.nav a{display:block;padding:12px;color:var(--p);font-weight:600;text-decoration:none}
+main{max-width:700px;margin:auto;padding:28px 16px 40px}
+h1{color:var(--p);font-size:1.7rem;line-height:1.25;margin-bottom:14px}
+h2{color:var(--p);font-size:1.25rem;margin:28px 0 8px}
+p{margin-bottom:14px}
+ul{margin:0 0 14px 20px}
+li{margin-bottom:8px}
+.quote{border-left:4px solid var(--a);background:#f0f4f8;padding:14px 16px;margin:20px 0;border-radius:0 10px 10px 0}
+.form input,.form textarea{width:100%;padding:11px 14px;margin-bottom:10px;border:1px solid var(--b);border-radius:16px;font-size:.95rem;outline:none}
+.mb{width:100%;padding:12px;background:var(--p);color:#fff;border:0;border-radius:40px;font-weight:700;cursor:pointer}
+footer{background:#0f172a;color:#94a3b8;padding:24px 16px;text-align:center;font-size:.85rem}
+footer a{color:#94a3b8;margin:0 8px}
+</style>
 </head>
 <body>
-    <div class="container">
-        <a href="index.html" class="back-home">← Back to Home</a>
-        <h1>Our Story: The Heart Behind PearlNurses</h1>
-        
-        <p>PearlNurses started with a simple observation in the wards: <strong>Ugandan nurses are the most resilient professionals in the world, yet they are often the most underserved.</strong></p>
-        
-        <div class="highlight-box">
-            "We saw students struggling to find clinical guides that matched local equipment. We saw nurses carrying the weight of the system alone. We decided to build a digital home for them."
-        </div>
+<header>
+  <div class="hc">
+    <button class="btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <a href="index.html" class="logo">PearlNurses</a>
+    <span></span>
+    <ul class="nav" id="nav">
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="schoolguide.html">Schools</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </div>
+</header>
 
-        <h2>Our Mission</h2>
-        <p>In every hospital, from the heart of Kampala to the quietest Health Center II, there is a nurse making life-changing decisions. Our mission is built on three pillars:</p>
-        <ul>
-            <li><strong>Localized Knowledge:</strong> Textbooks are global, but challenges are local.</li>
-            <li><strong>Digital Mentorship:</strong> A mentor available 24/7 for every student.</li>
-            <li><strong>Professional Elevation:</strong> Better  resources lead to better patient outcomes.</li>
-        </ul>
+<main>
+  <h1>Our story: the heart behind PearlNurses</h1>
 
-        <p>PearlNurses is a growing movement dedicated to <strong>"Service with Love and Knowledge."</strong> We believe that when a nurse is well-informed, the entire nation heals.</p>
-    </div>
+  <p>Ugandan nurses work in more places than most people realise: pharmacies, drug shops, clinics, medical centres, government and private hospitals, at the bedside and in research. Yet a student choosing a school, or a nurse wondering what comes next, has very little to go on.</p>
+
+  <div class="quote">PearlNurses exists so that no nurse has to work out their path alone.</div>
+
+  <h2>What we share</h2>
+  <ul>
+    <li><strong>Career stories:</strong> nurses describe their real day-to-day in each workplace, so you can see your options before you commit.</li>
+    <li><strong>School experiences:</strong> students and graduates tell you what their nursing school is really like, from admission and fees to placements and campus life.</li>
+    <li><strong>News and updates:</strong> important announcements from the Nursing Council, UNMEB and the Ministry of Health, with a link to the official source.</li>
+  </ul>
+
+  <h2>Our promise</h2>
+  <p>We share real experiences from real people. We link to official sources for news. We say clearly when something is one person's experience rather than a rule, and we ask you to confirm important details, such as fees, requirements and deadlines, with the school, employer or regulator.</p>
+
+  <h2>Add your voice</h2>
+  <p>Do you work in a pharmacy, a clinic or a hospital? Did you train at a school others should know about? Tell us your story and help the next nurse choose well.</p>
+  <form class="form" action="https://formspree.io/f/mqakppov" method="POST">
+    <input type="hidden" name="type" value="General story">
+    <input type="text" name="name" placeholder="Your name (optional)">
+    <input type="email" name="email" placeholder="Your email" required>
+    <textarea name="message" rows="5" required placeholder="Where do you work or study, and what should others know?"></textarea>
+    <button type="submit" class="mb">Send your story</button>
+  </form>
+
+  <p style="margin-top:24px"><strong>Service with love and knowledge.</strong></p>
+</main>
+
+<footer>
+  <a href="index.html">Home</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top:8px">&copy; <span id="yr"></span> PearlNurses</p>
+</footer>
+
+<script>
+document.getElementById('menuBtn').onclick = () => document.getElementById('nav').classList.toggle('on');
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
